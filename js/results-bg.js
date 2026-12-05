@@ -9,9 +9,12 @@
 
 (function () {
   const canvas = document.getElementById("resultsBgCanvas");
-  if (!canvas) return;
+  const confettiCanvas = document.getElementById("resultsConfettiCanvas");
+  if (!canvas || !confettiCanvas) return;
 
   const ctx = canvas.getContext("2d");
+  const confettiCtx = confettiCanvas.getContext("2d");
+  if (!ctx || !confettiCtx) return;
   let W, H, dpr;
   let particles = [];
   let rings = [];
@@ -35,9 +38,14 @@
     H = window.innerHeight;
     canvas.width = Math.floor(W * dpr);
     canvas.height = Math.floor(H * dpr);
+    confettiCanvas.width = Math.floor(W * dpr);
+    confettiCanvas.height = Math.floor(H * dpr);
     canvas.style.width = W + "px";
     canvas.style.height = H + "px";
-    ctx.scale(dpr, dpr);
+    confettiCanvas.style.width = W + "px";
+    confettiCanvas.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     initBackground();
   }
 
@@ -139,6 +147,7 @@
 
   function draw() {
     ctx.clearRect(0, 0, W, H);
+    confettiCtx.clearRect(0, 0, W, H);
 
     // A. Draw Subtle Cyber Grid
     ctx.save();
@@ -242,26 +251,26 @@
         continue;
       }
 
-      ctx.save();
-      ctx.globalAlpha = Math.max(0, Math.min(1, c.alpha));
-      ctx.fillStyle = c.color;
-      ctx.translate(c.x, c.y);
-      ctx.rotate(c.rotation);
+      confettiCtx.save();
+      confettiCtx.globalAlpha = Math.max(0, Math.min(1, c.alpha));
+      confettiCtx.fillStyle = c.color;
+      confettiCtx.translate(c.x, c.y);
+      confettiCtx.rotate(c.rotation);
 
       const tiltScaleX = Math.cos(c.tilt);
 
       if (c.shape === 2) {
-        ctx.beginPath();
-        ctx.arc(0, 0, c.w * 0.45, 0, Math.PI * 2);
-        ctx.fill();
+        confettiCtx.beginPath();
+        confettiCtx.arc(0, 0, c.w * 0.45, 0, Math.PI * 2);
+        confettiCtx.fill();
       } else {
-        ctx.beginPath();
+        confettiCtx.beginPath();
         const halfW = (c.w * tiltScaleX) / 2;
         const halfH = c.h / 2;
-        ctx.rect(-halfW, -halfH, halfW * 2, halfH * 2);
-        ctx.fill();
+        confettiCtx.rect(-halfW, -halfH, halfW * 2, halfH * 2);
+        confettiCtx.fill();
       }
-      ctx.restore();
+      confettiCtx.restore();
     }
 
     animTime++;
@@ -277,14 +286,15 @@
     const targets = [
       document.querySelector(".results-hero"),
       document.querySelector(".results-headline"),
-      document.querySelector(".results-celebration-pill")
+      document.querySelector(".results-celebration-pill"),
+      document.querySelector(".round-two-hero")
     ];
 
     targets.forEach(el => {
       if (el) {
         el.style.cursor = "pointer";
         el.addEventListener("click", () => {
-          triggerCelebration(60, 60);
+          launchOpeningCelebration();
         });
       }
     });

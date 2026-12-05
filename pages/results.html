@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -8,12 +8,12 @@
   <meta name="theme-color" content="#0E2247" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="SUTRAM 2026 | Results" />
-  <meta property="og:description" content="SUTRAM 2026 - Round 1 Results and Shortlisted Teams Announcement" />
+  <meta property="og:description" content="SUTRAM 2026 - Round 2 results and official PDF announcement." />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="SUTRAM 2026 | Results" />
-  <meta name="twitter:description" content="SUTRAM 2026 - Round 1 Results and Shortlisted Teams Announcement" />
-  <meta name="description" content="SUTRAM 2026 - Round 1 Results and Shortlisted Teams Announcement" />
-  <title>SUTRAM 2026 | Results</title>
+  <meta name="twitter:description" content="SUTRAM 2026 - Round 2 results and official PDF announcement." />
+  <meta name="description" content="SUTRAM 2026 - Round 2 results and official PDF announcement." />
+  <title>SUTRAM 2026 | Round 2 Results</title>
   <link rel="icon" type="image/png" href="../assets/images/logos/sutram_logo_final.png?v=4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,7 +21,7 @@
     href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Montserrat:wght@500;600;700;800;900&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
-  <link rel="stylesheet" href="../css/results.css" />
+  <link rel="stylesheet" href="../css/results.css?v=20261205-11" />
 </head>
 
 <body>
@@ -85,8 +85,8 @@
       <div class="notification-marquee">
         <div class="marquee-css">
           <span class="marquee-css-track">
-            <a href="results.html" class="marquee-badge-link pulse-accent"><span class="marquee-pill-dot"></span> Round
-              1 Results Announced — Click to View Shortlisted Teams →</a>
+            <a href="results.html?round=2" class="marquee-badge-link pulse-accent"><span class="marquee-pill-dot"></span>
+              Round 2 Finalists Announced — Congratulations! →</a>
             <span class="marquee-divider">✦</span>
             <a href="problem-statements.html" class="marquee-badge-link">Problem Statements for Round 2 are LIVE — View
               Challenges →</a>
@@ -94,8 +94,8 @@
             <span class="marquee-text">Welcome to SUTRAM 2026 — The Premier AI-Powered Indigenous Cyber Investigation
               &amp; Digital Forensics <span class="highlight">HACKATHON</span>!</span>
             <span class="marquee-divider">✦</span>
-            <a href="results.html" class="marquee-badge-link pulse-accent"><span class="marquee-pill-dot"></span> Round
-              1 Results Announced — Click to View Shortlisted Teams →</a>
+            <a href="results.html?round=2" class="marquee-badge-link pulse-accent"><span class="marquee-pill-dot"></span>
+              Round 2 Finalists Announced — Congratulations! →</a>
             <span class="marquee-divider">✦</span>
             <a href="problem-statements.html" class="marquee-badge-link">Problem Statements for Round 2 are LIVE — View
               Challenges →</a>
@@ -135,7 +135,13 @@
             <a href="https://faas.isea.app/formview/Hackathon2026" target="_blank" rel="noopener">Registration and PPT
               Submission</a>
             <a href="evaluation.html">Evaluation</a>
-            <a class="active" href="results.html">Results</a>
+            <div class="nav-results-item">
+              <a class="nav-results-trigger active" href="results.html?round=2">Results <span class="nav-results-caret" aria-hidden="true">&#9662;</span></a>
+              <div class="nav-results-submenu" aria-label="Results rounds">
+                <a href="results.html?round=1">Round 1 <span>Shortlist</span></a>
+                <a href="results.html?round=2">Round 2 <span>Finalists</span></a>
+              </div>
+            </div>
             <div class="nav-dropdown-divider"></div>
             <span class="nav-dropdown-section-label">Up Next</span>
             <div class="nav-timeline-inline" data-timeline-panel>
@@ -180,10 +186,14 @@
       <div class="results-canvas-wrap" aria-hidden="true">
         <canvas id="resultsBgCanvas"></canvas>
       </div>
+      <div class="results-confetti-wrap" aria-hidden="true">
+        <canvas id="resultsConfettiCanvas"></canvas>
+      </div>
 
       <div class="results-page-main">
 
         <!-- CELEBRATION HERO -->
+        <section class="results-round-panel" data-results-round-panel="1" hidden>
         <section class="results-hero" id="results-hero">
           <div class="results-hero-inner">
 
@@ -319,6 +329,73 @@
           </div>
 
         </div><!-- /.results-container -->
+        </section>
+
+        <section class="results-round-panel" data-results-round-panel="2" aria-labelledby="round-two-title">
+          <section class="round-two-hero" aria-labelledby="round-two-title">
+            <div class="round-two-ambient" aria-hidden="true">
+              <span class="round-two-glow round-two-glow-cyan"></span>
+              <span class="round-two-glow round-two-glow-violet"></span>
+              <span class="round-two-orbit">
+                <span class="round-two-orbit-dot"></span>
+              </span>
+            </div>
+            <div class="round-two-hero-inner">
+              <div class="round-two-copy">
+                <span class="round-two-eyebrow"><span class="round-two-live-dot"></span> ROUND 2 RESULTS · OFFICIALLY ANNOUNCED</span>
+                <h1 id="round-two-title">Congratulations,<br /><span>Finalist Teams!</span></h1>
+                <h2 class="round-two-document-title">SUTRAM 2026 — Official Round 2 Finalist List</h2>
+                <p>Round 2 is complete! Congratulations to the 25 teams selected to advance to the final round of
+                  <strong>SUTRAM 2026</strong>. Meet the finalists in the official list below, and our very best wishes
+                  to every team for the finale.
+                </p>
+                <div class="round-two-document-meta" aria-label="Official document details">
+                  <span>25 finalist teams</span>
+                  <span>PDF · 2 pages</span>
+                  <span>ISEA Project</span>
+                </div>
+                <div class="round-two-hero-actions">
+                  <a class="round-two-hero-link" href="#round-two-finalist-pdf">
+                    View the finalist list <span aria-hidden="true">&darr;</span>
+                  </a>
+                  <a class="round-two-hero-download" href="../SUTRAM_2026_Round_2_Finalists.pdf"
+                    download="SUTRAM_2026_Round_2_Finalists.pdf">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Download finalist PDF
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="results-container round-two-container">
+            <div class="results-pdf-embed-wrapper" id="round-two-finalist-pdf">
+              <div class="results-pdf-embed-bar">
+                <div class="results-pdf-embed-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                  </svg>
+                  <span>Official SUTRAM 2026 Round 2 Finalist List — 25 Teams (2 Pages)</span>
+                </div>
+                <div class="results-pdf-embed-actions">
+                  <a href="../SUTRAM_2026_Round_2_Finalists.pdf" download="SUTRAM_2026_Round_2_Finalists.pdf"
+                    class="results-pdf-embed-link">Download PDF &darr;</a>
+                  <a href="../SUTRAM_2026_Round_2_Finalists.pdf" target="_blank" rel="noopener"
+                    class="results-pdf-embed-link">Open in Full Window &#8599;</a>
+                </div>
+              </div>
+              <iframe class="results-pdf-iframe" src="../SUTRAM_2026_Round_2_Finalists.pdf#toolbar=1"
+                title="SUTRAM 2026 Official Round 2 Finalist List"></iframe>
+            </div>
+          </div>
+        </section>
       </div><!-- /.results-page-main -->
 
       <!-- FOOTER -->
@@ -461,7 +538,13 @@
           <li><a href="https://faas.isea.app/formview/Hackathon2026" target="_blank" rel="noopener">Registration and PPT
               Submission</a></li>
           <li><a href="evaluation.html">Evaluation</a></li>
-          <li><a class="active" href="results.html">Results</a></li>
+          <li class="drawer-results-group">
+          <a class="drawer-results-overview active" href="results.html?round=2">Results</a>
+          <ul class="drawer-results-options">
+            <li><a href="results.html?round=1">Round 1 <span>Shortlist</span></a></li>
+            <li><a href="results.html?round=2">Round 2 <span>Finalists</span></a></li>
+          </ul>
+        </li>
           <li class="drawer-sublist-divider">Up Next</li>
           <li class="drawer-timeline-row" data-timeline-group="1" data-roll-date="2026-10-20"><span
               class="drawer-timeline-label">Registration / Idea Submission Opens</span><span
@@ -502,7 +585,9 @@
   <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 
   <script src="../js/main.js?v=20261113"></script>
-  <script src="../js/results-bg.js"></script>
+  <script src="../js/results-bg.js?v=20261205-2"></script>
+  <script src="../js/results-round2-confetti.js?v=20261205-2"></script>
+  <script src="../js/results-rounds.js?v=20261205-3"></script>
 </body>
 
 </html>
